@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta Verde — Producción local y turismo rural en Uruguay</title>
+<meta name="description" content="Estudiantes de UTU con la idea de desarrollar una herramienta simple para mostrar el trabajo de la agricultura familiar de la zona rural de Montevideo.">
+<link rel="canonical" href="https://rutaverde.uy/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rutaverde.uy/">
+<meta property="og:title" content="Ruta Verde — Producción local y turismo rural en Uruguay">
+<meta property="og:description" content="Un proyecto de estudiantes que quiere mostrar el trabajo de la agricultura familiar del Uruguay y generar venta directa y agroturismo.">
+<meta property="og:image" content="https://rutaverde.uy/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F4D2E">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{
+  --verde:#1F4D2E; --verde-2:#2E6B40; --crema:#FAF4E8; --card:#FFFCF5; --borde:#E6DCC6;
+  --arena:#E8DDB8; --salvia:#EEEBDC; --naranja:#E2923A; --tinta:#1A2A1E; --suave:#4E5A50;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--verde);padding:.6rem 1rem;z-index:10;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:6px}
+
+/* marca */
+.marca{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none}
+.marca img{width:2.4rem;height:2.4rem;border-radius:50%;background:#fff}
+.marca span{font-family:var(--serif);font-weight:700;font-size:1.15rem}
+
+/* portada */
+.portada{position:relative;overflow:hidden;color:#FBF6EA;padding:2rem 0 5rem;background:var(--verde)}
+.portada .fondo{position:absolute;inset:0}
+.portada .fondo img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);filter:blur(3px);opacity:.85}
+.portada .fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,77,46,.72),rgba(31,77,46,.9) 55%,rgba(31,77,46,.94))}
+@media(min-width:768px){.portada .fondo::after{background:linear-gradient(60deg,rgba(31,77,46,.94),rgba(31,77,46,.74) 65%,rgba(31,77,46,.15))}}
+.portada .wrap{position:relative}
+.etiqueta{display:inline-block;margin-top:2.5rem;border:1px solid rgba(251,246,234,.35);background:rgba(31,77,46,.35);border-radius:999px;padding:.35rem 1rem;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.portada h1{margin-top:1.5rem;font-size:clamp(2.3rem,6vw,4rem);max-width:15em}
+.portada .bajada{margin-top:1.5rem;max-width:40rem;font-size:1.15rem}
+.portada .zona{margin-top:1rem;max-width:40rem;opacity:.95}
+.lema{margin-top:1.5rem;font-family:var(--serif);font-style:italic;opacity:.9}
+.btn{display:inline-block;border-radius:999px;padding:.8rem 1.8rem;font-weight:600;text-decoration:none;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn-naranja{background:var(--naranja);color:#2A1A08;margin-top:2rem}
+.btn-verde{background:var(--verde);color:#FBF6EA;margin-top:1.5rem}
+
+/* secciones */
+section.bloque{padding:4rem 0}
+.titulo{font-size:clamp(1.8rem,4vw,2.4rem)}
+.intro{margin-top:.8rem;max-width:40rem;color:var(--suave)}
+.antetitulo{font-family:var(--serif);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--verde-2)}
+.antetitulo+.titulo{margin-top:.4rem}
+.grilla{display:grid;gap:1rem;margin-top:2rem}
+@media(min-width:768px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.tarjeta{background:var(--card);border:1px solid var(--borde);border-radius:1.25rem;padding:1.75rem}
+.dato{font-family:var(--serif);font-weight:700;font-size:3.2rem;line-height:1;color:var(--verde)}
+.tarjeta .dato+p{margin-top:.9rem;color:var(--suave)}
+.fuente{margin-top:1rem;font-size:.8rem;color:var(--suave)}
+.num{font-family:var(--serif);font-size:2rem;color:var(--naranja);line-height:1}
+.tarjeta h3{font-size:1.3rem;margin-top:.8rem}
+.tarjeta h3:first-child{margin-top:0}
+.tarjeta h3+p{margin-top:.5rem;color:var(--suave)}
+.recuadro{background:var(--salvia);border:1px solid #DCD8C2;border-radius:1.6rem;padding:2rem}
+.recuadro h2{font-size:1.6rem}
+.lista{list-style:none;padding:0;margin:1.25rem 0 0;display:grid;gap:.8rem}
+@media(min-width:640px){.lista{grid-template-columns:1fr 1fr}}
+.lista li{display:flex;gap:.75rem;align-items:flex-start;font-size:.97rem}
+.lista img{width:1.3rem;height:1.3rem;border-radius:50%;background:#fff;flex:none;margin-top:.15rem}
+.etapas{color:var(--suave);font-size:.97rem;padding-bottom:3rem}
+
+/* sumate */
+#sumate{padding:3rem 0 5rem}
+.sumate{max-width:36rem;margin:0 auto;background:var(--arena);border-radius:1.6rem;padding:2rem}
+.sumate h2{font-size:clamp(1.7rem,4vw,2.1rem)}
+.sumate p{margin-top:.6rem;color:#46503F}
+
+/* pie */
+footer{border-top:1px solid var(--borde);padding:2.5rem 0}
+.pie{display:flex;flex-direction:column;gap:1.5rem}
+@media(min-width:640px){.pie{flex-direction:row;justify-content:space-between;align-items:flex-start}}
+.pie .marca{color:var(--tinta)}
+.pie p,.pie li{font-size:.92rem;color:var(--suave)}
+.pie .curso{margin-top:.8rem;max-width:20rem}
+.pie b{display:block;color:var(--tinta);font-size:.95rem}
+.pie ul{list-style:none;margin:.2rem 0 0;padding:0}
+.ig{margin-top:1.5rem;font-size:.92rem;color:var(--suave)}
+.ig a{color:var(--verde);font-weight:600}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="portada">
+  <div class="fondo" aria-hidden="true"><img src="assets/hero.jpg" alt="" fetchpriority="high"></div>
+  <div class="wrap">
+    <a class="marca" href="./" aria-label="Ruta Verde, inicio"><img src="assets/logo.png" alt="" width="40" height="40"><span>Ruta Verde</span></a>
+    <div><p class="etiqueta">Proyecto de estudiantes de UTU</p></div>
+    <h1>Queremos mostrar el trabajo de la agricultura familiar del Uruguay</h1>
+    <p class="bajada">Somos estudiantes de UTU con la idea de poder desarrollar una herramienta tecnológica simple para que los productores puedan mostrar quiénes son, qué producen y dónde están.</p>
+    <p class="zona">Para empezar, nos enfocamos en la zona rural de Montevideo.</p>
+    <p class="lema">“Conectamos orígenes, elegimos futuro”</p>
+    <a class="btn btn-naranja" href="#sumate">Sumate</a>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="bloque" aria-labelledby="t-encuestas">
+    <div class="wrap">
+      <h2 class="titulo" id="t-encuestas">Lo que mostraron las encuestas</h2>
+      <p class="intro">La baja visibilidad limita las ventas de las familias productoras. El equipo consultó a productores, consumidores y turistas.</p>
+      <div class="grilla g2">
+        <div class="tarjeta"><p class="dato">80&nbsp;%</p><p>de la población que vive en la ciudad quiere vivir una experiencia en el campo.</p></div>
+        <div class="tarjeta"><p class="dato">90&nbsp;%</p><p>de los productores encuestados quiere formar parte de una app.</p></div>
+      </div>
+      <p class="fuente">Encuestas del equipo, 2026. Somos estudiantes: estamos aprendiendo y construyendo esto con lo que tenemos.</p>
+    </div>
+  </section>
+
+  <section aria-label="Qué queremos mostrar">
+    <div class="wrap">
+      <div class="grilla g3" style="margin-top:0">
+        <div class="tarjeta"><p class="num" aria-hidden="true">01</p><h3>Huertas y quintas</h3><p>Frutas y verduras de estación, cosechadas y vendidas por sus propios productores.</p></div>
+        <div class="tarjeta"><p class="num" aria-hidden="true">02</p><h3>Quesos y huevos de campo</h3><p>Elaboraciones y recolecciones de granja: quesos de campo y huevos frescos.</p></div>
+        <div class="tarjeta"><p class="num" aria-hidden="true">03</p><h3>Simple para todos</h3><p>Pensada para usarse desde el celular, sin complicaciones, en la ciudad y en el campo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" aria-labelledby="t-ruta">
+    <div class="wrap">
+      <div class="recuadro">
+        <h2 id="t-ruta">Qué vas a encontrar en la ruta</h2>
+        <ul class="lista">
+          <li><img src="assets/logo.png" alt="" width="21" height="21">Frutas y verduras de estación de quintas y huertas uruguayas.</li>
+          <li><img src="assets/logo.png" alt="" width="21" height="21">Quesos de campo y huevos frescos de granja.</li>
+          <li><img src="assets/logo.png" alt="" width="21" height="21">Granjas y tambos abiertos para visitar y conocer.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" aria-labelledby="t-turismo" style="padding-top:1rem">
+    <div class="wrap">
+      <p class="antetitulo">Lado turístico</p>
+      <h2 class="titulo" id="t-turismo">La ruta también se recorre</h2>
+      <p class="intro">Además de comprar, se puede ir hasta el lugar: conocer la huerta, mirar cómo se elabora el queso y pasar una mañana en la granja.</p>
+      <div class="grilla g3">
+        <div class="tarjeta"><h3>Cosechá en la huerta</h3><p>Recorrer surcos de hoja verde, frutales y hortalizas con quien las cultiva.</p></div>
+        <div class="tarjeta"><h3>Mirá cómo se hace el queso</h3><p>Tambos y tambitos que abren la puerta de la quesería y dejan probar.</p></div>
+        <div class="tarjeta"><h3>Conocé una granja</h3><p>Espacios de granja abiertos para pasar la mañana, con gallinas, huerta y merienda.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap etapas"><p>Empezaríamos por la zona rural de Montevideo, con visitas agrupadas por zona, y la cobertura se iría ampliando por etapas a los 19 departamentos.</p></div>
+
+  <section id="sumate" aria-labelledby="t-sumate">
+    <div class="wrap">
+      <div class="sumate">
+        <h2 id="t-sumate">¿Producís o querés descubrir el campo?</h2>
+        <p>Escribinos por Instagram y charlamos: nos contás qué producís o qué querés conocer, y te respondemos por ahí.</p>
+        <a class="btn btn-verde" href="https://www.instagram.com/proyecto.rutaverde/" target="_blank" rel="noopener">Escribinos por Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pie">
+      <div>
+        <a class="marca" href="./"><img src="assets/logo.png" alt="" width="36" height="36"><span>Ruta Verde</span></a>
+        <p class="curso">Proyecto de egreso · 3.º MB de Administración y Gestión, turno nocturno · 2026</p>
+      </div>
+      <div>
+        <b>Equipo</b>
+        <ul><li>Verónica Airaudo · Yamila Bardallo</li><li>Thiago Guedes · Mariana Maciel</li></ul>
+        <p style="margin-top:.5rem">UTU · Escuela Superior de Comercio Villa Muñoz</p>
+      </div>
+    </div>
+    <p class="ig">Escribinos por Instagram: <a href="https://www.instagram.com/proyecto.rutaverde/" target="_blank" rel="noopener">@proyecto.rutaverde</a></p>
+  </div>
+</footer>
+</body>
+</html>
