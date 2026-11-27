@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://rutaverde.uy/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1F4D2E">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,6 +88,10 @@ section.bloque{padding:4rem 0}
 .sumate h2{font-size:clamp(1.7rem,4vw,2.1rem)}
 .sumate p{margin-top:.6rem;color:#46503F}
 
+.botones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.botones .btn{margin-top:0}
+.btn-borde{border:2px solid var(--verde);color:var(--verde);background:transparent;padding:calc(.8rem - 2px) calc(1.8rem - 2px)}
+.sumate .correo{margin-top:.9rem;font-size:.92rem;font-weight:600}.sumate .correo a{color:var(--verde)}
 /* pie */
 footer{border-top:1px solid var(--borde);padding:2.5rem 0}
 .pie{display:flex;flex-direction:column;gap:1.5rem}
@@ -173,8 +177,12 @@ footer{border-top:1px solid var(--borde);padding:2.5rem 0}
     <div class="wrap">
       <div class="sumate">
         <h2 id="t-sumate">¿Producís o querés descubrir el campo?</h2>
-        <p>Escribinos por Instagram y charlamos: nos contás qué producís o qué querés conocer, y te respondemos por ahí.</p>
-        <a class="btn btn-verde" href="https://www.instagram.com/proyecto.rutaverde/" target="_blank" rel="noopener">Escribinos por Instagram</a>
+        <p>Escribinos por Instagram o por correo y charlamos: nos contás qué producís o qué querés conocer, y te respondemos.</p>
+        <div class="botones">
+          <a class="btn btn-verde" href="https://www.instagram.com/proyecto.rutaverde/" target="_blank" rel="noopener">Escribinos por Instagram</a>
+          <a class="btn btn-borde" href="mailto:contacto@rutaverde.uy">Escribinos un correo</a>
+        </div>
+        <p class="correo"><a href="mailto:contacto@rutaverde.uy">contacto@rutaverde.uy</a></p>
       </div>
     </div>
   </section>
@@ -193,7 +201,7 @@ footer{border-top:1px solid var(--borde);padding:2.5rem 0}
         <p style="margin-top:.5rem">UTU · Escuela Superior de Comercio Villa Muñoz</p>
       </div>
     </div>
-    <p class="ig">Escribinos por Instagram: <a href="https://www.instagram.com/proyecto.rutaverde/" target="_blank" rel="noopener">@proyecto.rutaverde</a></p>
+    <p class="ig">Instagram: <a href="https://www.instagram.com/proyecto.rutaverde/" target="_blank" rel="noopener">@proyecto.rutaverde</a> · Correo: <a href="mailto:contacto@rutaverde.uy">contacto@rutaverde.uy</a></p>
   </div>
 </footer>
 </body>
